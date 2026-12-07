@@ -1,39 +1,39 @@
 {
-  "matches": 4464,
-  "records_raw": 8928,
-  "records_clean": 7294,
+  "matches": 11497,
+  "records_raw": 22993,
+  "records_clean": 18788,
   "preprocess_steps": [
     {
       "step": "중복 기록 제거",
       "removed": 0,
-      "remaining": 8928
+      "remaining": 22993
     },
     {
       "step": "몰수·비정상 종료 경기 제거 (matchEndType != 0)",
-      "removed": 1632,
-      "remaining": 7296
+      "removed": 4194,
+      "remaining": 18799
     },
     {
       "step": "상대 기록이 없는 경기 제거",
-      "removed": 2,
-      "remaining": 7294
+      "removed": 11,
+      "remaining": 18788
     },
     {
       "step": "결과 값이 없거나 이상한 기록 제거",
       "removed": 0,
-      "remaining": 7294
+      "remaining": 18788
     },
     {
       "step": "패스 시도 0회 기록 제거 (사실상 경기 미진행)",
       "removed": 0,
-      "remaining": 7294
+      "remaining": 18788
     }
   ],
-  "draws_excluded": 1142,
-  "dataset_rows": 6152,
+  "draws_excluded": 2826,
+  "dataset_rows": 15962,
   "label_counts": {
-    "win=1": 3076,
-    "win=0": 3076
+    "win=1": 7982,
+    "win=0": 7980
   },
   "features": [
     "possession",
@@ -60,31 +60,31 @@
     "opp_shoot_total",
     "opp_shoot_effective"
   ],
-  "records_with_division": 3899,
+  "records_with_division": 10269,
   "shots": {
-    "shots_raw": 53242,
+    "shots_raw": 136196,
     "preprocess_steps": [
       {
         "step": "몰수·비정상 종료 경기의 슈팅 제거",
-        "removed": 7378,
-        "remaining": 45864
+        "removed": 18570,
+        "remaining": 117626
       },
       {
         "step": "좌표가 없거나 범위(0~1)를 벗어난 슈팅 제거",
-        "removed": 20,
-        "remaining": 45844
+        "removed": 61,
+        "remaining": 117565
       },
       {
         "step": "결과 값이 1·2·3이 아닌 슈팅 제거",
         "removed": 0,
-        "remaining": 45844
+        "remaining": 117565
       }
     ],
-    "label_check_match_rate": 100.0,
-    "dataset_rows": 45844,
+    "label_check_match_rate": 99.9,
+    "dataset_rows": 117565,
     "label_counts": {
-      "goal=1": 19889,
-      "goal=0": 25955
+      "goal=1": 51515,
+      "goal=0": 66050
     },
     "features": [
       "x",
@@ -98,23 +98,24 @@
       "sp_level"
     ],
     "result_values": {
-      "3": 23719,
-      "1": 18072,
-      "2": 11451
+      "3": 61267,
+      "1": 45844,
+      "2": 29085
     },
     "type_values": {
-      "2": 15695,
-      "1": 11138,
-      "3": 10384,
-      "6": 5283,
-      "7": 4306,
-      "8": 2111,
-      "13": 1800,
-      "14": 1060,
-      "12": 502,
-      "9": 495,
-      "4": 296,
-      "10": 172
+      "2": 40759,
+      "1": 28342,
+      "3": 25876,
+      "6": 13465,
+      "7": 10802,
+      "8": 5595,
+      "13": 4775,
+      "14": 2772,
+      "9": 1338,
+      "12": 1302,
+      "4": 742,
+      "10": 427,
+      "11": 1
     }
   }
 }
