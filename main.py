@@ -1,3 +1,5 @@
+from datetime import datetime, timedelta
+
 import requests
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
@@ -17,6 +19,30 @@ init_db()
 
 coaches = {}     # 닉네임별 AI 코치 대화 (서버를 끄면 초기화됨)
 ouid_cache = {}  # 닉네임 → ouid (넥슨 API 호출 줄이기)
+
+KST = timedelta(hours=9)  # 넥슨 API 경기 시간은 UTC → 한국 시간은 +9시간
+
+
+def _parse(s):
+    s = str(s).replace(" ", "T")[:19]
+    for fmt in ("%Y-%m-%dT%H:%M:%S", "%Y-%m-%dT%H:%M"):
+        try:
+            return datetime.strptime(s, fmt)
+        except ValueError:
+            pass
+    return None
+
+
+def utc_to_kst(s):
+    """넥슨 경기 시간(UTC)을 화면에 보여줄 한국 시간으로 변환"""
+    d = _parse(s)
+    return (d + KST).strftime("%Y-%m-%dT%H:%M:%S") if d else s
+
+
+def kst_to_utc(s):
+    """사용자가 입력한 한국 시간을 경기 시간(UTC)과 비교할 수 있게 변환"""
+    d = _parse(s)
+    return (d - KST).strftime("%Y-%m-%dT%H:%M:%S") if d else s
 
 
 class NicknameIn(BaseModel):
@@ -75,7 +101,7 @@ def tactics_with_compare(ouid):
     """전술 변경 기록마다 전후 비교 결과를 붙여서 반환"""
     items = list_tactic_changes(ouid)
     for t in items:
-        t["compare"] = compare(ouid, t["change_date"])
+        t["compare"] = compare(ouid, kst_to_utc(t["change_date"]))
     return items
 
 
@@ -120,6 +146,8 @@ def api_report(nickname: str):
     keys = ("match_date", "result", "my_goal", "opp_goal", "opp_nickname",
             "possession", "shoot_total", "shoot_effective")
     recent = [{k: m[k] for k in keys} for m in load_matches(ouid, limit=15)]
+    for m in recent:
+        m["match_date"] = utc_to_kst(m["match_date"])
     return {"nickname": nickname, "stats": report["stats"],
             "insights": report["insights"], "recent": recent}
 
