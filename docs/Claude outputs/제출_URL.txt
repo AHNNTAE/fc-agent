@@ -1,0 +1,2 @@
+웹페이지 (Replit 배포): https://fc-agent.replit.app
+GitHub: https://github.com/AHNNTAE/fc-agent
